@@ -1,0 +1,38 @@
+mkdir my-web-app
+cd my-web-app
+git init
+git add index.html
+git commit -m "Initialize project with index.html"
+git status
+git log
+git add index.html
+git commit -m "Add welcome message to index.html"
+git log --oneline
+git checkout -b feature/navigation
+git add nav.js
+git commit -m "Add navigation bar functionality"
+git checkout main
+git merge feature/navigation
+git branch -d feature/navigation
+git checkout -b feature/footer
+git add index.html
+git commit -m "Add footer v1 to index.html"
+git checkout main
+git add index.html
+git commit -m "Add footer v2 to index.html"
+git merge feature/footer
+git add index.html
+git commit -m "Resolve footer merge conflict"
+git remote add origin git@github.com:Tai1st/my-web-app.git
+git checkout -b bugfix/typo
+git add index.html
+git commit -m "Change welcome message"
+git push -u origin bugfix/typo
+git checkout main
+git pull origin main
+git merge bugfix/typo
+git push origin main
+git log --oneline
+git revert fbdfe7d
+git add index.html
+git commit -m "Revert footer addition"
